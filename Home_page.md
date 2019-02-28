@@ -4,9 +4,9 @@ This wiki page is one of the two parts of the GAD project. The other part of thi
 
 ## Table of Contents
 
-* [Overview](https://github.com/pluviosilla/Anomaly-Detection/wiki#overview)
-* [Models](https://github.com/pluviosilla/Anomaly-Detection/wiki/Models) 
-* [Future Work](https://github.com/pluviosilla/Anomaly-Detection/wiki/Future-Work)
+* Project Overview in a classification problem perspective.
+* Models used for classification.
+* Difficulties and future improvements.
 
 ## Overview
 
@@ -14,7 +14,7 @@ This wiki page is one of the two parts of the GAD project. The other part of thi
 
 Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GNSS frequencies captured by sensors available with Pixel 2 phones using emerging Open Geospatial Consortium standards that are of interest to USSOCOM stakeholders. 
 
-This repo will mainly discuss the second approach
+This repo will mainly discuss the second approach.
 
 ### Methodology
 
@@ -36,11 +36,41 @@ See [this repo](https://github.com/pluviosilla/Anomaly-Detection/wiki#overview).
 
 1. Distinguish the problem.
 
-Initially, we were trying to understand what kind of ML problem this project is, and luckily we found out some label(whether specific rows are attacked or not). So this problem was transformed into a binary classification problem. Here we developed a machine learning pipeline for label prediction and classification.
+Initially, we were trying to understand what kind of ML problem this project is, and luckily we found out several days' labels(whether specific rows are attacked or not). Certainly, this may cause overfitting problem. But this problem was transformed into a binary classification problem which could be solved by developing ML algorithm. Here we developed a pipeline for label prediction/classification.
 
 2. discovering feature with a relational database: ETL process
 
-The database we used in this project is based on a relational database in PostgreSQL. The schema of this database could be shown in [this link](https://github.com/sofwerx/TORGI/blob/master/docs/TORGI-GPKG-ERD.png).
+The database we used in this project is based on a relational database in PostgreSQL. The schema of this database could be shown in [this link](https://github.com/sofwerx/TORGI/blob/master/docs/TORGI-GPKG-ERD.png). Initially, we used GPS_OBSERVATION_POINTS table, but later we focused on combining multiple tables for finding more features.
 
 
-3. 
+3. Data pre-processing.
+
+Here we used multiple methods to improve the quality of dataset:
+
+* Statistical transformation and transfer numerical feature to discrete feature.
+* Delete extremely imbalanced and irrelevant feature.
+* Standardization.
+* Deal with None Value.
+* Transfer 13 digit Unix time to real-world time.
+* Check for Duplicates.
+* Find correlation between target variable and feature.
+
+
+4. Model Selection and Perfermance Evaluation
+
+During this project, linear-based models and tree-based models were selected out for prediction. After comparing the performance of logistic regression and distributed random forest, finally, a distributed RF was selected because of its better performance. 
+
+Since the dataset is an imbalanced dataset, Precision and Recall are not comprehensive enough for evaluation. Here we used F1, AUC, and Confusion Matrix for evaluation.
+
+
+5. Difficulties and future improvements.
+
+Several things that should be added to the project are listed below:
+
+* Since the volume of dataset would be extremely big after n to n inner join, we should use sufficient infrastructure such as spark to handling the problem.
+
+* Connect CCM and LSTM model to classifier since CCM could bring lots of extra meaningful features.
+
+* Since the dataset is extremely small and our algorithms are overfitted to it, we should find some method such as semi-supervised learning to overcome this problem.
+
+6. Codes are available in this repo.
