@@ -1,1 +1,0 @@
-Here is the overview of the project.
